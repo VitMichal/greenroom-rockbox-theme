@@ -100,6 +100,10 @@ ROCKBOX_FONTS=/path/to/rockbox/fonts python3 tools/preview_menu.py . screenshots
 - The USB-connected screen is drawn by Rockbox itself and is not themeable.
 - Rockbox has no "liked songs", so there is no heart button.
 
+## License
+
+[MIT](LICENSE). The Rockbox fonts the theme uses are not included here; they come with Rockbox under their own licenses.
+
 ## Disclaimer
 
 Greenroom is an independent fan theme inspired by the look of the Spotify app. It is not affiliated with or endorsed by Spotify, and contains no Spotify logos or assets.
