@@ -1,0 +1,55 @@
+# Greenroom - Spotify-style While Playing Screen
+# Target: 320x240 colour LCD (iPod Video / 5G), Rockbox 3.15 or later
+# Fonts come from the standard Rockbox fonts package.
+%wd
+%Fl(2,12-Adobe-Helvetica.fnt)
+%Fl(3,18-Adobe-Helvetica-Bold.fnt)
+%Fl(4,12-Adobe-Helvetica-Bold.fnt)
+%Cl(0,0,116,116,c,c)
+%xl(noart,noart.bmp,0,0)
+%xl(batt,batt_frame.bmp,10,4)
+%xl(bolt,bolt.bmp,2,4)
+%xl(pbbg,pb_bg.bmp,0,0)
+%xl(shuf,shuffle.bmp,23,13,2)
+%xl(prev,prev.bmp,81,12)
+%xl(pp,playpause.bmp,140,2,2)
+%xl(next,next.bmp,219,12)
+%xl(rep,repeat.bmp,279,13,5)
+#
+# ---- status bar ------------------------------------------------------------
+%V(10,3,272,14,4)%Vf(B3B3B3)
+%alNow Playing%ar%?cc<%cH:%cM|>
+%V(286,0,34,18,-)
+%?bc<%xd(bolt)|>
+%xd(batt)
+%bl(12,6,12,6,batt_fill.bmp)
+#
+# ---- album art -------------------------------------------------------------
+%V(16,28,116,116,-)
+%?C<%Cd|%xd(noart)>
+#
+# ---- track info ------------------------------------------------------------
+%V(148,32,156,14,2)%Vf(B3B3B3)
+PLAYING FROM ALBUM
+%V(148,46,156,14,2)%Vf(FFFFFF)
+%s%?id<%id|Unknown album>
+%V(148,68,156,24,3)%Vf(FFFFFF)
+%s%?it<%it|%fn>
+%V(148,94,156,18,1)%Vf(B3B3B3)
+%s%?ia<%ia|Unknown artist>
+%V(148,124,156,14,2)%Vf(B3B3B3)
+%fc  ·  %pp / %pe
+#
+# ---- progress --------------------------------------------------------------
+%V(16,152,288,8,-)
+%pb(0,2,288,4,pb_fill.bmp,backdrop,pbbg)
+%V(16,163,288,14,2)%Vf(B3B3B3)
+%al%pc%ar-%pr
+#
+# ---- transport -------------------------------------------------------------
+%V(0,186,320,44,-)
+%?ps<%xd(shuf,2)|%xd(shuf,1)>
+%xd(prev)
+%?mp<%xd(pp,1)|%xd(pp,2)|%xd(pp,1)|%xd(pp,2)|%xd(pp,2)>
+%xd(next)
+%?mm<%xd(rep,1)|%xd(rep,2)|%xd(rep,3)|%xd(rep,4)|%xd(rep,5)>

@@ -1,0 +1,58 @@
+# Greenroom - status bar skin (menus, file browser, playlist)
+# Status bar on top, large list title, Spotify-style list rows,
+# mini player at the bottom while music plays.
+%Fl(2,12-Adobe-Helvetica.fnt)
+%Fl(3,27-Adobe-Helvetica-Bold.fnt)
+%Fl(4,12-Adobe-Helvetica-Bold.fnt)
+%Fl(5,18-Adobe-Helvetica.fnt)
+%xl(batt,batt_frame.bmp,10,4)
+%xl(bolt,bolt.bmp,2,4)
+%xl(mbg,mini_bg.bmp,0,0)
+%xl(note,note.bmp,7,7)
+%xl(mpp,mini_pp.bmp,290,9,2)
+%xl(mpbg,mini_pb_bg.bmp,0,0)
+%xl(ic,list_icons.bmp,20,5,32)
+%xl(ics,list_icons_sel.bmp,20,5,32)
+#
+# ---- where menus and lists are drawn: 28 px rows --------------------------
+%Vi(full,0,56,320,184,1)
+%Vi(short,0,56,320,144,1)
+%?mp<%VI(full)|%VI(short)|%VI(short)|%VI(short)|%VI(short)>
+%Lb(l,320,28)
+#
+# ---- mini player, shown only while playing or paused ----------------------
+%?mp<|%Vd(m)|%Vd(m)|%Vd(m)|%Vd(m)>
+%?mp<|%Vd(n)|%Vd(n)|%Vd(n)|%Vd(n)>
+%?mp<|%Vd(o)|%Vd(o)|%Vd(o)|%Vd(o)>
+%?mp<|%Vd(p)|%Vd(p)|%Vd(p)|%Vd(p)>
+#
+# ---- status bar ------------------------------------------------------------
+%V(10,3,272,14,4)%Vf(B3B3B3)
+%alGreenroom%ar%?cc<%cH:%cM|>
+%V(286,0,34,18,-)
+%?bc<%xd(bolt)|>
+%xd(batt)
+%bl(12,6,12,6,batt_fill.bmp)
+#
+# ---- list title (Rockbox, Files, Settings ...) ----------------------------
+%V(16,22,296,30,3)%Vf(FFFFFF)
+%s%?Lt<%Lt|>
+#
+# ---- one list row: background + icon, then the label -----------------------
+%Vl(l,0,0,320,28,-)
+%?Lc<%Vb(2A2A2A)%dr(0,0,320,28,2A2A2A)|%Vb(121212)>
+%?Lc<%xd(ics,%LI,1)|%xd(ic,%LI,1)>
+%Vl(l,52,5,256,18,5)
+%?Lc<%Vb(2A2A2A)%Vf(1ED760)|%Vb(121212)%Vf(FFFFFF)>%s%LT
+#
+# ---- mini player viewports -------------------------------------------------
+%Vl(m,0,200,320,40,-)
+%xd(mbg)
+%xd(note)
+%?mp<%xd(mpp,1)|%xd(mpp,2)|%xd(mpp,1)|%xd(mpp,2)|%xd(mpp,2)>
+%Vl(n,40,204,244,16,4)%Vf(FFFFFF)%Vb(282828)
+%s%?it<%it|%fn>
+%Vl(o,40,220,244,14,2)%Vf(B3B3B3)%Vb(282828)
+%s%?ia<%ia|>
+%Vl(p,6,237,308,2,-)
+%pb(0,0,308,2,mini_pb.bmp,backdrop,mpbg)
