@@ -1,12 +1,12 @@
 """usage: python3 tools/preview_menu.py <repo root> <now-playing.png> <menu.png>
-Approximate render of the Greenroom SBS main menu, using the skin's coordinates, icon strips and Rockbox BDF fonts."""
+Approximate render of the Greenroom SBS main menu, using the skin's coordinates, icon strips and the theme's .fnt fonts."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image, ImageDraw
 import preview_wps as pw   # reuses font loader, bitmaps and Screen (renders WPS sheet on import)
 
-F27 = pw.font("27-Adobe-Helvetica-Bold")
-F18 = pw.font("18-Adobe-Helvetica")
+F27 = pw.font("28-Figtree-Bold")
+F18 = pw.font("19-Figtree")
 OUT = sys.argv[3]
 SEL_BG = (0x2A, 0x2A, 0x2A)
 GREEN = (0x1E, 0xD7, 0x60)
@@ -35,19 +35,19 @@ def render(playing, selected, first=0):
         row = Image.new("RGB", (320, 28), bg)
         row.paste(icon(sel, idx), (20, 5))
         s.im.paste(row, (0, y))
-        layer = Image.new("RGB", (256, 18), bg)
-        ImageDraw.Draw(layer).text((0, 0), label, font=F18, fill=GREEN if sel else pw.WHITE)
-        s.im.paste(layer, (52, y + 5))
+        layer = Image.new("RGB", (256, 20), bg)
+        F18.draw(layer, (0, 0), label, GREEN if sel else pw.WHITE)
+        s.im.paste(layer, (52, y + 4))
     if playing:
         m = (0, 200)
         s.image(m, pw.bmp("mini_bg.bmp"), (0, 0))
         s.image(m, pw.bmp("note.bmp"), (7, 7))
         s.image(m, pw.bmp("mini_pp.bmp", 2, 2), (290, 9))
         lay = Image.new("RGB", (244, 16), (0x28, 0x28, 0x28))
-        ImageDraw.Draw(lay).text((0, 0), "Midnight Static", font=pw.F4, fill=pw.WHITE)
+        pw.F4.draw(lay, (0, 0), "Midnight Static", pw.WHITE)
         s.im.paste(lay, (40, 204))
         lay = Image.new("RGB", (244, 14), (0x28, 0x28, 0x28))
-        ImageDraw.Draw(lay).text((0, 0), "Lowlight Hours", font=pw.F2, fill=pw.MUTED)
+        pw.F2.draw(lay, (0, 0), "Lowlight Hours", pw.MUTED)
         s.im.paste(lay, (40, 220))
         s.bar((6, 237), (0, 0, 308, 2), "mini_pb.bmp", 0.38, "mini_pb_bg.bmp")
     return s.im

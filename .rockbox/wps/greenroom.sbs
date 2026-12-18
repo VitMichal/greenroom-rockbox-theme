@@ -1,10 +1,10 @@
 # Greenroom - status bar skin (menus, file browser, playlist)
 # Status bar on top, large list title, Spotify-style list rows,
 # mini player at the bottom while music plays.
-%Fl(2,12-Adobe-Helvetica.fnt)
-%Fl(3,27-Adobe-Helvetica-Bold.fnt)
-%Fl(4,12-Adobe-Helvetica-Bold.fnt)
-%Fl(5,18-Adobe-Helvetica.fnt)
+%Fl(2,13-Figtree.fnt)
+%Fl(3,28-Figtree-Bold.fnt)
+%Fl(4,13-Figtree-Bold.fnt)
+%Fl(5,19-Figtree.fnt)
 %xl(batt,batt_frame.bmp,10,4)
 %xl(bolt,bolt.bmp,2,4)
 %xl(mbg,mini_bg.bmp,0,0)
@@ -42,7 +42,7 @@
 %Vl(l,0,0,320,28,-)
 %?Lc<%Vb(2A2A2A)%dr(0,0,320,28,2A2A2A)|%Vb(121212)>
 %?Lc<%xd(ics,%LI,1)|%xd(ic,%LI,1)>
-%Vl(l,52,5,256,18,5)
+%Vl(l,52,4,256,20,5)
 %?Lc<%Vb(2A2A2A)%Vf(1ED760)|%Vb(121212)%Vf(FFFFFF)>%s%LT
 #
 # ---- mini player viewports -------------------------------------------------

@@ -1,16 +1,13 @@
-"""Approximate render of greenroom.wps: theme bitmaps + Rockbox BDF fonts at the skin's viewport coordinates."""
+"""Approximate render of greenroom.wps: theme bitmaps + the theme's own .fnt fonts at the skin's viewport coordinates."""
 import os, sys
-from PIL import Image, ImageDraw, ImageFont, BdfFontFile
+from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rbfont import RbFont
 
 # usage: python3 tools/preview_wps.py <repo root> <out.png>
-# ROCKBOX_FONTS must point at the fonts/ folder of a Rockbox source checkout (BDF files).
-import tempfile
 ROOT = sys.argv[1]
 OUT = sys.argv[2]
 IMG = os.path.join(ROOT, ".rockbox/wps/greenroom")
-FONTS = os.environ.get("ROCKBOX_FONTS", os.path.join(ROOT, "../rockbox/fonts"))
-CACHE = os.path.join(tempfile.gettempdir(), "greenroom-fontcache")
-os.makedirs(CACHE, exist_ok=True)
 
 BG = (0x12, 0x12, 0x12)
 WHITE = (255, 255, 255)
@@ -18,17 +15,14 @@ MUTED = (0xB3, 0xB3, 0xB3)
 
 
 def font(name):
-    pil = os.path.join(CACHE, name + ".pil")
-    if not os.path.exists(pil):
-        with open(os.path.join(FONTS, name + ".bdf"), "rb") as fp:
-            BdfFontFile.BdfFontFile(fp).save(os.path.join(CACHE, name))
-    return ImageFont.load(pil)
+    return RbFont(os.path.join(ROOT, ".rockbox/fonts", name + ".fnt"))
 
 
-F1 = font("15-Adobe-Helvetica")          # user font (theme cfg)
-F2 = font("12-Adobe-Helvetica")
-F3 = font("18-Adobe-Helvetica-Bold")
-F4 = font("12-Adobe-Helvetica-Bold")
+F1 = font("19-Figtree")                  # user font (theme cfg)
+F2 = font("13-Figtree")
+F3 = font("19-Figtree-Bold")
+F4 = font("13-Figtree-Bold")
+F5 = font("16-Figtree")
 
 
 def bmp(name, sub=None, count=1):
@@ -59,11 +53,10 @@ class Screen:
     def text(self, vp, f, color, left="", right=""):
         x, y, w, h = vp
         layer = Image.new("RGB", (w, h), BG)
-        d = ImageDraw.Draw(layer)
         if left:
-            d.text((0, 0), left, font=f, fill=color)
+            f.draw(layer, (0, 0), left, color)
         if right:
-            d.text((w - d.textlength(right, font=f), 0), right, font=f, fill=color)
+            f.draw(layer, (w - f.textlength(right), 0), right, color)
         self.im.paste(layer, (x, y))   # viewport clips like Rockbox
 
     def image(self, vp, img, at):
@@ -94,7 +87,7 @@ def render(state):
     s.text((148, 32, 156, 14), F2, MUTED, "PLAYING FROM ALBUM")
     s.text((148, 46, 156, 14), F2, WHITE, state["album"])
     s.text((148, 68, 156, 24), F3, WHITE, state["title"])
-    s.text((148, 94, 156, 18), F1, MUTED, state["artist"])
+    s.text((148, 95, 156, 18), F5, MUTED, state["artist"])
     s.text((148, 124, 156, 14), F2, MUTED, state["codec"] + "  ·  " + state["pos"])
     # progress
     s.bar((16, 152), (0, 2, 288, 4), "pb_fill.bmp", state["progress"], "pb_bg.bmp")

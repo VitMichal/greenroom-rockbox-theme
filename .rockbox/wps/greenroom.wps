@@ -1,10 +1,11 @@
 # Greenroom - Spotify-style While Playing Screen
 # Target: 320x240 colour LCD (iPod Video / 5G), Rockbox 3.15 or later
-# Fonts come from the standard Rockbox fonts package.
+# Fonts: Figtree (SIL OFL), antialiased, shipped in .rockbox/fonts.
 %wd
-%Fl(2,12-Adobe-Helvetica.fnt)
-%Fl(3,18-Adobe-Helvetica-Bold.fnt)
-%Fl(4,12-Adobe-Helvetica-Bold.fnt)
+%Fl(2,13-Figtree.fnt)
+%Fl(3,19-Figtree-Bold.fnt)
+%Fl(4,13-Figtree-Bold.fnt)
+%Fl(5,16-Figtree.fnt)
 %Cl(0,0,116,116,c,c)
 %xl(noart,noart.bmp,0,0)
 %xl(batt,batt_frame.bmp,10,4)
@@ -35,7 +36,7 @@ PLAYING FROM ALBUM
 %s%?id<%id|Unknown album>
 %V(148,68,156,24,3)%Vf(FFFFFF)
 %s%?it<%it|%fn>
-%V(148,94,156,18,1)%Vf(B3B3B3)
+%V(148,95,156,18,5)%Vf(B3B3B3)
 %s%?ia<%ia|Unknown artist>
 %V(148,124,156,14,2)%Vf(B3B3B3)
 %fc  ·  %pp / %pe
